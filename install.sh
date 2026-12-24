@@ -56,13 +56,14 @@ detect_user() {
 install_dependencies() {
     log_info "Installing system dependencies..."
     if command -v dnf >/dev/null 2>&1; then
-        sudo dnf install -y tar gzip git
+        # Node.js needs libatomic, which minimal images do not include.
+        sudo dnf install -y tar gzip git libatomic
         command -v curl >/dev/null 2>&1 || sudo dnf install -y curl-minimal
     elif command -v yum >/dev/null 2>&1; then
-        sudo yum install -y tar gzip git curl
+        sudo yum install -y tar gzip git curl libatomic
     elif command -v apt-get >/dev/null 2>&1; then
         sudo apt-get update -y
-        sudo apt-get install -y tar gzip git curl
+        sudo apt-get install -y tar gzip git curl libatomic1
     else
         log_error "Unsupported package manager."
         exit 1
