@@ -320,12 +320,13 @@ Resources:
 
               # Install dependencies
               if command -v dnf >/dev/null 2>&1; then
-                  sudo dnf install -y tar gzip git
+                  # Node.js needs libatomic, which minimal images do not include.
+                  sudo dnf install -y tar gzip git libatomic
               elif command -v yum >/dev/null 2>&1; then
-                  sudo yum install -y tar gzip git
+                  sudo yum install -y tar gzip git libatomic
               elif command -v apt-get >/dev/null 2>&1; then
                   sudo apt-get update -y
-                  sudo apt-get install -y curl tar gzip git
+                  sudo apt-get install -y curl tar gzip git libatomic1
               fi
 
               # Install Python 3.13 and Node.js
